@@ -1,4 +1,4 @@
-import { ArrowUp, Github, MapPin } from "lucide-react";
+import { ArrowUp, Github, Linkedin, MapPin } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { profileData } from "../data/profile";
 
@@ -61,15 +61,28 @@ export default function Footer() {
           </nav>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={profileData.contact.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900/60 text-xs font-medium text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
-            >
-              <Github className="w-4 h-4 text-blue-400" />
-              GitHub
-            </a>
+            {profileData.contact.linkedinUrl && !profileData.contact.isLinkedinPlaceholder && (
+              <a
+                href={profileData.contact.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900/60 text-xs font-medium text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
+              >
+                <Linkedin className="w-4 h-4 text-blue-400" />
+                LinkedIn
+              </a>
+            )}
+            {profileData.contact.githubUrl && !profileData.contact.isGithubPlaceholder && (
+              <a
+                href={profileData.contact.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900/60 text-xs font-medium text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
+              >
+                <Github className="w-4 h-4 text-blue-400" />
+                GitHub
+              </a>
+            )}
             <button
               type="button"
               onClick={scrollToTop}

@@ -8,6 +8,7 @@ import ProjectsSection from "../components/ProjectsSection";
 import ResearchSection from "../components/ResearchSection";
 import SkillsSection from "../components/SkillsSection";
 import ExperienceSection from "../components/ExperienceSection";
+import CertificationsSection from "../components/CertificationsSection";
 import ContactSection from "../components/ContactSection";
 
 export default function HomePage() {
@@ -35,6 +36,7 @@ export default function HomePage() {
       <ResearchSection />
       <SkillsSection />
       <ExperienceSection />
+      <CertificationsSection />
       <ContactSection />
     </main>
   );

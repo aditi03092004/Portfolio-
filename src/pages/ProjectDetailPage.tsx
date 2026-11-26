@@ -87,17 +87,35 @@ export default function ProjectDetailPage() {
               {project.summary}
             </p>
 
-            {project.liveUrl && (
+            {(project.liveUrl || project.repoUrl || project.achievementRecognition) && (
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition-all"
-                >
-                  Visit Live Website
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition-all"
+                  >
+                    Visit Live Website
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900/70 hover:bg-slate-800 text-slate-200 text-sm font-medium transition-all"
+                  >
+                    GitHub Repository
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                {project.achievementRecognition && (
+                  <span className="px-3.5 py-2 rounded-xl text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                    {project.achievementRecognition}
+                  </span>
+                )}
               </div>
             )}
           </div>
