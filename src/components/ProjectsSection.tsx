@@ -45,7 +45,10 @@ export default function ProjectsSection() {
                         </span>
                       </div>
 
-                      <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-violet-500/10 text-violet-300 border border-violet-500/20">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-violet-500/10 text-violet-300 border border-violet-500/20">
+                        {project.liveUrl && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        )}
                         {project.statusLabel}
                       </span>
                     </div>
