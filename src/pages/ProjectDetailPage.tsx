@@ -10,6 +10,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
+import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import { projectsData } from "../data/projects";
 
 export default function ProjectDetailPage() {
@@ -240,6 +241,13 @@ export default function ProjectDetailPage() {
             </section>
           </Reveal>
         </div>
+
+        {/* Visual System Architecture Diagram */}
+        <Reveal delayMs={60}>
+          <div className="mt-6">
+            <ArchitectureDiagram layers={project.architectureDiagram} />
+          </div>
+        </Reveal>
 
         {/* Screenshots */}
         <Reveal delayMs={80}>

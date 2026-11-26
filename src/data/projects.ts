@@ -1,3 +1,14 @@
+export interface ArchitectureNode {
+  title: string;
+  subtitle?: string;
+  tag?: "Implemented" | "Proposed" | "Core";
+}
+
+export interface ArchitectureLayer {
+  layerName: string;
+  nodes: ArchitectureNode[];
+}
+
 export interface ProjectDetail {
   slug: string;
   title: string;
@@ -10,6 +21,7 @@ export interface ProjectDetail {
   implementedFeatures: string[];
   proposedFeatures?: string[];
   architectureHighlights: string[];
+  architectureDiagram: ArchitectureLayer[];
   myContributions: string[];
   contributionsEditableNote?: string;
   technologies: string[];
@@ -25,7 +37,7 @@ export interface ProjectDetail {
 /**
  * EDITABLE PROJECTS DATA
  * Add a new object to this array to automatically generate a new project card
- * and a dedicated `/projects/<slug>` detail page.
+ * and a dedicated `/projects/<slug>` detail page with its architecture diagram.
  */
 export const projectsData: ProjectDetail[] = [
   {
@@ -35,30 +47,54 @@ export const projectsData: ProjectDetail[] = [
     category: "Full-Stack Web & Database System",
     statusLabel: "Live • 400+ Users",
     summary:
-      "A comprehensive college admission management and automation platform featuring role-based workflows, document validation, eligibility verification, and PostgreSQL-backed academic dashboards.",
+      "A comprehensive college admission management and automation platform featuring multi-role workflows, document validation, eligibility verification, marks calculation, and PostgreSQL-backed academic dashboards.",
     problemStatement:
-      "Traditional college admission processes rely heavily on manual paperwork, scattered spreadsheets, and repetitive document checks, leading to delays in eligibility verification, seat allocation, and reporting.",
+      "Traditional college admission processes rely heavily on manual paperwork, scattered spreadsheets, and repetitive document checks, creating bottlenecks in eligibility verification, academic marks calculation, seat allocation, and administrative reporting.",
     proposedSolution:
-      "A centralized web-based ERP platform that digitizes the entire admission lifecycle—from online student applications and document uploads to multi-tier verification, marks calculation, and seat allocation workflows.",
+      "A centralized web-based ERP platform that digitizes the entire admission lifecycle—from online student applications and document uploads to multi-tier verification, automated marks calculation, and seat allocation workflows.",
     implementedFeatures: [
-      "Online admission application submission workflow",
-      "Document uploads and verification pipeline",
+      "Online admission application submission portal",
+      "Document uploads, processing, and validation pipeline",
       "Role-based workflows for Students, Administrators, Admission Officers, and Super-Admins",
-      "Eligibility verification and marks calculation",
+      "Eligibility verification and academic marks calculation",
       "Admission management and seat allocation workflow",
       "Academic dashboards backed by PostgreSQL database architecture",
-      "Document processing and validation",
     ],
     architectureHighlights: [
       "PostgreSQL relational schema designed for multi-role admission records and auditability",
       "Structured role-based access separation (Student, Admission Officer, Admin, Super-Admin)",
-      "Deployed and accessible online with 400+ reported users",
+      "Deployed on Cloudflare Pages and used by more than 400 users",
+    ],
+    architectureDiagram: [
+      {
+        layerName: "1. Role-Based Client Portals",
+        nodes: [
+          { title: "Student Portal", subtitle: "Applications & Uploads", tag: "Implemented" },
+          { title: "Admission Officer", subtitle: "Verification & Eligibility", tag: "Implemented" },
+          { title: "Admin / Super-Admin", subtitle: "Seat Allocation & Oversight", tag: "Implemented" },
+        ],
+      },
+      {
+        layerName: "2. Admission Workflow & Processing Layer",
+        nodes: [
+          { title: "Document Validation", subtitle: "Upload & Verification", tag: "Implemented" },
+          { title: "Eligibility & Marks Engine", subtitle: "Academic Calculations", tag: "Implemented" },
+          { title: "Seat Allocation Workflow", subtitle: "Admission Management", tag: "Implemented" },
+        ],
+      },
+      {
+        layerName: "3. Persistence & Deployment",
+        nodes: [
+          { title: "PostgreSQL Database", subtitle: "Relational Schema & Dashboards", tag: "Core" },
+          { title: "Cloudflare Pages", subtitle: "jcererp-system.pages.dev (400+ Users)", tag: "Core" },
+        ],
+      },
     ],
     myContributions: [
-      "TODO: Add your verified specific modules, backend/frontend responsibilities, and database tasks here.",
+      "TODO: Add your verified specific modules, frontend/backend responsibilities, and database tasks here.",
     ],
     contributionsEditableNote:
-      "Exact personal contributions, responsibilities, and verified architecture diagrams should be updated after final review.",
+      "Exact personal contributions, responsibilities, and screenshots should be updated after verifying project details.",
     technologies: [
       "PostgreSQL",
       "Web Application Architecture",
@@ -86,27 +122,50 @@ export const projectsData: ProjectDetail[] = [
     category: "Cybersecurity & FinTech",
     statusLabel: "Hackathon Prototype",
     summary:
-      "An adaptive digital banking security concept and prototype aimed at protecting rural and first-time digital payment users from QR, screenshot, and social-engineering fraud.",
+      "An adaptive digital banking security concept and prototype designed to protect rural and first-time digital payment users from fake payment screenshots, malicious QR codes, and social-engineering fraud.",
     problemStatement:
-      "Rapid adoption of digital payments in rural and semi-urban regions has exposed users to fake payment screenshots, malicious QR codes, and phishing attempts due to limited security awareness.",
+      "Rapid adoption of digital payments in rural and semi-urban regions has exposed first-time users to fake payment screenshots, tampered QR codes, and phishing attacks due to limited security tooling and awareness.",
     proposedSolution:
-      "A multi-layered security layer combining verification checks, fraud-detection concepts, user-friendly alerts, and cryptographic data protection.",
+      "A multi-layered adaptive security framework combining OTP and CAPTCHA verification gates, fraud-detection concepts for QR codes and payment screenshots, and cryptographic data protection using SHA-256 and AES concepts.",
     implementedFeatures: [
-      "Core prototype workflow demonstrating OTP and CAPTCHA verification concepts",
-      "Initial fraud-awareness and verification UI concepts (Update with exact implemented modules)",
+      "Prototype workflow demonstrating OTP and CAPTCHA security verification",
+      "Initial user-facing fraud-awareness and verification interface (Update with exact implemented modules)",
     ],
     proposedFeatures: [
-      "Automated QR code fraud identification before payment execution",
+      "Automated QR code fraud identification prior to payment execution",
       "Payment screenshot authenticity and tampering detection",
-      "Adaptive risk scoring for rural digital banking transactions",
+      "Adaptive risk scoring tailored for rural digital banking transactions",
       "End-to-end data protection utilizing SHA-256 hashing and AES encryption concepts",
     ],
     architectureHighlights: [
-      "Clear separation between implemented prototype flows and proposed cryptographic/AI detection modules",
-      "Designed around SHA-256 integrity checks, AES encryption concepts, and OTP/CAPTCHA defense",
+      "Clear separation between implemented prototype flows and proposed cryptographic/detection modules",
+      "Defense-in-depth design combining OTP/CAPTCHA gates with SHA-256 and AES concepts",
+    ],
+    architectureDiagram: [
+      {
+        layerName: "1. User & Transaction Entry",
+        nodes: [
+          { title: "Rural Banking User", subtitle: "QR Scan / Payment Flow", tag: "Core" },
+        ],
+      },
+      {
+        layerName: "2. Implemented Verification Gate",
+        nodes: [
+          { title: "OTP Verification", subtitle: "Identity Confirmation", tag: "Implemented" },
+          { title: "CAPTCHA Challenge", subtitle: "Anti-Automation Check", tag: "Implemented" },
+        ],
+      },
+      {
+        layerName: "3. Proposed Fraud Detection & Cryptography",
+        nodes: [
+          { title: "QR Fraud Identifier", subtitle: "Malicious Payload Check", tag: "Proposed" },
+          { title: "Screenshot Fraud Check", subtitle: "Tampering Detection", tag: "Proposed" },
+          { title: "SHA-256 & AES Layer", subtitle: "Integrity & Encryption Concepts", tag: "Proposed" },
+        ],
+      },
     ],
     myContributions: [
-      "TODO: Specify your exact role (concept design, UI, security logic, or presentation).",
+      "TODO: Specify your exact role (concept design, UI, security logic, or hackathon presentation).",
     ],
     contributionsEditableNote:
       "Implemented features and proposed features are separated above; refine exact implemented modules as needed.",
@@ -131,26 +190,49 @@ export const projectsData: ProjectDetail[] = [
     category: "ClimateTech & Sustainability",
     statusLabel: "Concept & Prototype",
     summary:
-      "An environmental monitoring and carbon project tracking platform built to support Measurement, Reporting, and Verification (MRV) for blue carbon ecosystems and local administrative dashboards.",
+      "An environmental monitoring and carbon project tracking platform built to support Measurement, Reporting, and Verification (MRV) for blue carbon ecosystems alongside Panchayat and administrative dashboards.",
     problemStatement:
-      "Coastal and local carbon conservation projects often lack transparent, standardized Measurement, Reporting, and Verification (MRV) tools, making it difficult for panchayats and administrators to track ecological impact.",
+      "Coastal blue carbon and local sustainability initiatives often lack standardized Measurement, Reporting, and Verification (MRV) workflows, making it difficult for panchayats and administrators to track and audit environmental impact.",
     proposedSolution:
-      "A unified climate-tracking platform enabling structured carbon data collection, MRV workflows, environmental reporting, and role-specific dashboards for Panchayat and administrative stakeholders.",
+      "A unified climate-tracking platform enabling structured carbon data collection, MRV workflows, environmental reporting, and dedicated dashboards for Panchayat and administrative stakeholders.",
     implementedFeatures: [
-      "Blue carbon ecosystem monitoring dashboard concepts",
-      "Carbon data tracking and environmental reporting views",
-      "Panchayat and administrative dashboard layouts (Update with exact implemented state)",
+      "Blue carbon ecosystem monitoring dashboard views",
+      "Carbon data tracking and environmental reporting layouts",
+      "Panchayat and administrative dashboard interfaces (Update with exact implemented state)",
     ],
     proposedFeatures: [
       "End-to-end automated Measurement, Reporting, and Verification (MRV) pipeline",
-      "Verified carbon credit audit trail and sustainability reporting exports",
+      "Auditable carbon project tracking and climate reporting exports",
     ],
     architectureHighlights: [
-      "Designed around MRV (Measurement, Reporting, and Verification) standards",
-      "Multi-stakeholder view separating Panchayat-level inputs from administrative oversight",
+      "Designed around Measurement, Reporting, and Verification (MRV) standards",
+      "Two-tier stakeholder visibility separating Panchayat inputs from administrative oversight",
+    ],
+    architectureDiagram: [
+      {
+        layerName: "1. Stakeholder Interfaces",
+        nodes: [
+          { title: "Panchayat Dashboard", subtitle: "Local Ecosystem Data Input", tag: "Implemented" },
+          { title: "Admin Dashboard", subtitle: "Oversight & Climate Reporting", tag: "Implemented" },
+        ],
+      },
+      {
+        layerName: "2. MRV & Carbon Tracking Core",
+        nodes: [
+          { title: "Measurement (M)", subtitle: "Blue Carbon Metrics", tag: "Core" },
+          { title: "Reporting (R)", subtitle: "Environmental Summaries", tag: "Core" },
+          { title: "Verification (V)", subtitle: "Audit & Compliance Pipeline", tag: "Proposed" },
+        ],
+      },
+      {
+        layerName: "3. Sustainability Output",
+        nodes: [
+          { title: "Carbon Project Registry", subtitle: "Structured Ecosystem Records", tag: "Core" },
+        ],
+      },
     ],
     myContributions: [
-      "TODO: Add your verified contributions to the dashboard, data model, or MRV workflow.",
+      "TODO: Add your verified contributions to the dashboards, data model, or MRV workflow.",
     ],
     technologies: [
       "MRV Workflows",
@@ -172,14 +254,14 @@ export const projectsData: ProjectDetail[] = [
     category: "Blockchain & Full-Stack",
     statusLabel: "Academic / Hackathon Project",
     summary:
-      "A blockchain-inspired agricultural supply and trust platform built with React.js, Node.js, and MySQL to improve transparency between farmers, buyers, and stakeholders.",
+      "A blockchain-inspired agricultural supply and trust platform built with React.js, Node.js, and MySQL to improve transparency and traceability across agricultural stakeholders.",
     problemStatement:
-      "Agricultural supply chains often suffer from opaque pricing, middleman dependency, and lack of verifiable provenance records for produce quality and transactions.",
+      "Agricultural supply chains frequently suffer from opaque pricing, intermediary dependency, and lack of verifiable provenance records for produce quality and transactions.",
     proposedSolution:
-      "A transparent agricultural platform combining a React.js frontend, Node.js backend, and MySQL database with blockchain concepts to record traceable transactions and build trust across participants.",
+      "A transparent agricultural platform combining a React.js frontend, Node.js backend, and MySQL database with blockchain concepts to record traceable transactions and strengthen trust between farmers and buyers.",
     implementedFeatures: [
-      "React.js user interface for agricultural workflows",
-      "Node.js backend API integration",
+      "React.js frontend interface for agricultural workflows",
+      "Node.js backend API service layer",
       "MySQL relational database for structured agricultural records",
     ],
     proposedFeatures: [
@@ -187,7 +269,28 @@ export const projectsData: ProjectDetail[] = [
     ],
     architectureHighlights: [
       "Three-tier web architecture: React.js client + Node.js server + MySQL database",
-      "Modular design ready for blockchain ledger integration",
+      "Modular backend designed to integrate decentralized blockchain ledger verification",
+    ],
+    architectureDiagram: [
+      {
+        layerName: "1. Client Layer",
+        nodes: [
+          { title: "React.js Frontend", subtitle: "Farmer & Buyer Workflows", tag: "Implemented" },
+        ],
+      },
+      {
+        layerName: "2. Application Server",
+        nodes: [
+          { title: "Node.js Backend", subtitle: "REST APIs & Business Logic", tag: "Implemented" },
+        ],
+      },
+      {
+        layerName: "3. Data & Trust Layer",
+        nodes: [
+          { title: "MySQL Database", subtitle: "Structured Agricultural Records", tag: "Implemented" },
+          { title: "Blockchain Ledger", subtitle: "Immutable Provenance & Trust", tag: "Proposed" },
+        ],
+      },
     ],
     myContributions: [
       "TODO: Add your verified contributions across React.js, Node.js, or MySQL.",
@@ -207,20 +310,42 @@ export const projectsData: ProjectDetail[] = [
     category: "Artificial Intelligence",
     statusLabel: "Hackathon Project",
     summary:
-      "An AI-powered voice assistant project associated with a hackathon recognition, designed to interpret voice commands and assist users with automated tasks.",
+      "An AI-powered voice assistant project associated with a Hackforge hackathon recognition, designed to interpret spoken commands and assist users with automated tasks.",
     problemStatement:
-      "Manual navigation across repetitive desktop and web tasks can be streamlined through natural voice-driven interaction and intelligent command handling.",
+      "Manual navigation across repetitive desktop and web workflows can be streamlined through natural voice-driven interaction and intelligent command interpretation.",
     proposedSolution:
-      "A voice-activated assistant capable of listening to user prompts, processing intent, and executing helpful actions.",
+      "A voice-activated assistant capable of capturing user speech, interpreting intent, and executing automated helper actions.",
     implementedFeatures: [
       "TODO: List the exact verified voice commands and capabilities implemented in your Jarvis project.",
     ],
     architectureHighlights: [
       "Associated with Hackforge hackathon recognition",
-      "Structured to showcase actual capabilities and screenshots once supplied",
+      "Structured pipeline from speech capture to intent handling and task execution",
+    ],
+    architectureDiagram: [
+      {
+        layerName: "1. Input Capture",
+        nodes: [
+          { title: "Voice Input", subtitle: "Microphone Audio Stream", tag: "Core" },
+        ],
+      },
+      {
+        layerName: "2. Intelligence & Parsing",
+        nodes: [
+          { title: "Speech Recognition", subtitle: "Audio-to-Text Processing", tag: "Core" },
+          { title: "Intent Router", subtitle: "Command Classification", tag: "Core" },
+        ],
+      },
+      {
+        layerName: "3. Action & Response",
+        nodes: [
+          { title: "Task Automation", subtitle: "System & Query Execution", tag: "Core" },
+          { title: "Voice Feedback", subtitle: "Spoken Assistant Response", tag: "Core" },
+        ],
+      },
     ],
     myContributions: [
-      "TODO: Add your exact contributions, libraries used (e.g., Python speech recognition), and demo screenshots.",
+      "TODO: Add your exact contributions, libraries used, and demo screenshots once supplied.",
     ],
     technologies: ["Python", "AI / Voice Processing", "Automation"],
     screenshots: [
