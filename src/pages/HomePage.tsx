@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import HeroSection from "../components/HeroSection";
 import AboutSection from "../components/AboutSection";
 import EducationSection from "../components/EducationSection";
@@ -9,6 +11,20 @@ import ExperienceSection from "../components/ExperienceSection";
 import ContactSection from "../components/ContactSection";
 
 export default function HomePage() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace("#", "");
+      const target = document.getElementById(id);
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: "smooth" });
+        }, 60);
+      }
+    }
+  }, [location.hash]);
+
   return (
     <main>
       <HeroSection />

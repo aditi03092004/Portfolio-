@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Award,
@@ -13,6 +13,15 @@ import { profileData } from "../data/profile";
 
 export default function HeroSection() {
   const [showResumeNotice, setShowResumeNotice] = useState(false);
+
+  useEffect(() => {
+    if (!showResumeNotice) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowResumeNotice(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showResumeNotice]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });

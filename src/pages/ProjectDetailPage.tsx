@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Reveal from "../components/Reveal";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
+import SafeImage from "../components/SafeImage";
 import { projectsData } from "../data/projects";
 
 export default function ProjectDetailPage() {
@@ -262,11 +263,10 @@ export default function ProjectDetailPage() {
                     key={idx}
                     className="rounded-xl overflow-hidden border border-slate-800"
                   >
-                    <img
+                    <SafeImage
                       src={shot.imageUrl}
                       alt={shot.caption}
                       className="w-full h-56 object-cover"
-                      loading="lazy"
                     />
                     <figcaption className="p-3 text-xs text-slate-400 bg-slate-950/60">
                       {shot.caption}

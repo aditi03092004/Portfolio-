@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Award,
   Camera,
@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
 import AnimatedCounter from "./AnimatedCounter";
+import SafeImage from "./SafeImage";
 import {
   achievementsData,
   AchievementItem,
@@ -84,6 +85,15 @@ export default function AchievementsSection() {
     title: string;
   } | null>(null);
 
+  useEffect(() => {
+    if (!lightboxMedia) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxMedia(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxMedia]);
+
   const nationalItems = achievementsData.filter(
     (item) => item.competitionLevel === "National"
   );
@@ -113,11 +123,10 @@ export default function AchievementsSection() {
             }
             className="group/media relative rounded-xl overflow-hidden border border-slate-700/80 aspect-[4/3] block cursor-pointer"
           >
-            <img
+            <SafeImage
               src={item.certificateImage}
               alt={`${item.eventName} certificate`}
               className="w-full h-full object-cover group-hover/media:scale-105 transition-transform duration-300"
-              loading="lazy"
             />
             <span className="absolute inset-0 bg-black/40 opacity-0 group-hover/media:opacity-100 transition-opacity flex items-center justify-center">
               <Maximize2 className="w-4 h-4 text-white" />
@@ -144,11 +153,10 @@ export default function AchievementsSection() {
             }
             className="group/media relative rounded-xl overflow-hidden border border-slate-700/80 aspect-[4/3] block cursor-pointer"
           >
-            <img
+            <SafeImage
               src={item.eventPhoto}
               alt={`${item.eventName} trophy and event`}
               className="w-full h-full object-cover group-hover/media:scale-105 transition-transform duration-300"
-              loading="lazy"
             />
             <span className="absolute inset-0 bg-black/40 opacity-0 group-hover/media:opacity-100 transition-opacity flex items-center justify-center">
               <Maximize2 className="w-4 h-4 text-white" />
