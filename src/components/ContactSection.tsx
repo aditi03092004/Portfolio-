@@ -1,6 +1,7 @@
 import { useState, FormEvent } from "react";
 import { Github, Linkedin, Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import SectionHeader from "./SectionHeader";
+import Reveal from "./Reveal";
 import { profileData } from "../data/profile";
 
 export default function ContactSection() {
@@ -36,29 +37,32 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 border-t border-slate-800/60 bg-[#070B1A]/60"
+      className="py-24 sm:py-28 border-t border-slate-800/60 bg-[#070B19]/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Contact"
-          title="Get In Touch"
-          description="Open to software engineering internships, hackathon collaborations, research discussions, and developer roles."
-        />
+        <Reveal>
+          <SectionHeader
+            index="08"
+            eyebrow="Contact"
+            title="Let's Connect"
+            description="Open to software engineering internships, hackathon collaborations, research discussions, and developer roles."
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Contact Details */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-2xl border border-slate-800/80 bg-[#0A0F24]/90 p-6 space-y-5">
+          <Reveal className="lg:col-span-5 space-y-4">
+            <div className="surface-card rounded-2xl p-6 sm:p-7 space-y-6">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5 text-blue-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
                     Email
                   </p>
                   {profileData.contact.isEmailPlaceholder ? (
-                    <p className="text-sm text-amber-300/90 mt-1">
+                    <p className="text-sm font-mono text-slate-300 mt-1">
                       {profileData.contact.email}
                     </p>
                   ) : (
@@ -77,7 +81,7 @@ export default function ContactSection() {
                   <MapPin className="w-5 h-5 text-violet-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
                     Location
                   </p>
                   <p className="text-sm text-slate-200 mt-1">
@@ -86,12 +90,12 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-800/70 flex flex-wrap gap-3">
+              <div className="pt-5 border-t border-slate-800/70 flex flex-wrap gap-3">
                 <a
                   href={profileData.contact.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:bg-slate-800 text-sm text-slate-200 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:bg-slate-800 text-sm text-slate-200 transition-colors"
                 >
                   <Github className="w-4 h-4 text-blue-400" />
                   GitHub Profile
@@ -99,16 +103,16 @@ export default function ContactSection() {
 
                 {profileData.contact.isLinkedinPlaceholder ||
                 !profileData.contact.linkedinUrl ? (
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-xs font-mono text-slate-400">
+                  <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/60 text-xs font-mono text-slate-400">
                     <Linkedin className="w-4 h-4 text-slate-500" />
-                    LinkedIn: Add URL in profile.ts
+                    LinkedIn: Pending URL
                   </span>
                 ) : (
                   <a
                     href={profileData.contact.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:bg-slate-800 text-sm text-slate-200 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:bg-slate-800 text-sm text-slate-200 transition-colors"
                   >
                     <Linkedin className="w-4 h-4 text-blue-400" />
                     LinkedIn
@@ -116,20 +120,20 @@ export default function ContactSection() {
                 )}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7" delayMs={80}>
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-slate-800/80 bg-[#0A0F24]/90 p-6 sm:p-8 space-y-5"
+              className="surface-card rounded-2xl p-6 sm:p-8 space-y-5"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2"
+                    className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2"
                   >
                     Your Name
                   </label>
@@ -145,7 +149,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2"
+                    className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2"
                   >
                     Your Email
                   </label>
@@ -163,7 +167,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2"
+                  className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2"
                 >
                   Message
                 </label>
@@ -201,7 +205,7 @@ export default function ContactSection() {
                 Send Message
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

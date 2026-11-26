@@ -17,6 +17,7 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("home");
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -25,6 +26,28 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (location.pathname !== "/") return;
+    const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
@@ -43,8 +66,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#050814]/85 backdrop-blur-xl border-b border-slate-800/70 shadow-lg shadow-black/20"
-          : "bg-transparent"
+          ? "bg-[#050814]/80 backdrop-blur-2xl border-b border-slate-800/70 shadow-lg shadow-black/25"
+          : "bg-gradient-to-b from-[#050814]/80 to-transparent"
       }`}
     >
       <nav
@@ -54,38 +77,46 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => handleNavClick("#home")}
-          className="flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg px-1 py-1"
+          className="flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg px-1 py-1 cursor-pointer"
         >
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
             <Terminal className="w-4 h-4 text-white" />
           </span>
-          <span className="font-display font-bold text-base sm:text-lg tracking-tight text-white">
-            Aditi<span className="text-blue-400">.</span>
+          <span className="font-display font-bold text-base tracking-tight text-white">
+            aditi<span className="text-blue-400">.dev</span>
           </span>
         </button>
 
         {/* Desktop Links */}
-        <ul className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <button
-                type="button"
-                onClick={() => handleNavClick(link.href)}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-              >
-                {link.label}
-              </button>
-            </li>
-          ))}
+        <ul className="hidden lg:flex items-center gap-0.5 rounded-full border border-slate-800/80 bg-[#0A0F24]/70 px-1.5 py-1 backdrop-blur-md">
+          {navLinks.map((link) => {
+            const id = link.href.replace("#", "");
+            const isActive = location.pathname === "/" && activeId === id;
+            return (
+              <li key={link.href}>
+                <button
+                  type="button"
+                  onClick={() => handleNavClick(link.href)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-slate-800 text-white shadow-sm"
+                      : "text-slate-400 hover:text-white hover:bg-slate-800/40"
+                  }`}
+                >
+                  {link.label}
+                </button>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="hidden lg:flex items-center gap-3">
           <button
             type="button"
             onClick={() => handleNavClick("#contact")}
-            className="px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-md shadow-blue-500/20 transition-all cursor-pointer"
           >
-            Let&apos;s Connect
+            Get in Touch
           </button>
         </div>
 
@@ -97,25 +128,33 @@ export default function Navbar() {
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors"
         >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden bg-[#080d20]/95 backdrop-blur-xl border-b border-slate-800 px-4 pb-5 pt-2">
+        <div className="lg:hidden bg-[#070B1C]/95 backdrop-blur-2xl border-b border-slate-800 px-4 pb-5 pt-2">
           <ul className="space-y-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(link.href)}
-                  className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition-colors"
-                >
-                  {link.label}
-                </button>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const id = link.href.replace("#", "");
+              const isActive = location.pathname === "/" && activeId === id;
+              return (
+                <li key={link.href}>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(link.href)}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-blue-600/20 text-blue-300 border border-blue-500/30"
+                        : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
