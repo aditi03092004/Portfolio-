@@ -10,14 +10,14 @@
 
 - **Name:** Aditi Hundre
 - **Headline:** Hello, I'm Aditi Hundre.
-- **Role / Tagline:** Computer Science Engineering Student | Hackathon Winner | Research Paper Author
+- **Role / Tagline:** Computer Science Engineering Student | 4x Hackathon Winner | Research Paper Author | expercience at digital marketing
 - **Bio:** I enjoy building technology-driven solutions, exploring artificial intelligence and developing projects that solve real-world problems.
 - **About Paragraph 1:** I am a Computer Science and Engineering undergraduate (Class of 2027) at Jain College of Engineering & Research, Udyambag, Belagavi, Karnataka, India.
 - **About Paragraph 2:** My work spans full-stack web applications, database-driven institutional systems, AI-assisted development, and practical problem-solving through national and inter-college hackathons.
 - **About Paragraph 3:** From building a live college admission ERP platform used by over 400 users to authoring a research paper for IJERT and designing cybersecurity and sustainability prototypes, I focus on creating software that is structured, reliable, and impactful.
 - **LinkedIn:** https://www.linkedin.com/in/aditihundre03/
-- **GitHub:** PENDING
-- **Email:** PENDING
+- **GitHub:** https://github.com/Aditi03092004
+- **Email:** aditihundre0309@gmail.com
 - **Location:** Belagavi, Karnataka, India
 - **Resume PDF:** PENDING
 
@@ -286,7 +286,7 @@
 
 ## Contact Information
 
-- **Email:** PENDING
+- **Email:** aditihundre0309@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/aditihundre03/
-- **GitHub:** PENDING
+- **GitHub:** https://github.com/Aditi03092004
 - **Location:** Belagavi, Karnataka, India
