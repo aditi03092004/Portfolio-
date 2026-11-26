@@ -10,7 +10,7 @@ const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <div className="min-h-screen flex flex-col bg-[#050814] text-slate-100">
           <Navbar />
           <div className="flex-1">
